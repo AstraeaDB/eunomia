@@ -1,0 +1,32 @@
+[package]
+name = "eunomia-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Eunomia's independent working-memory engine: data model, storage, query planner, and persistence. No AstraeaDB dependency."
+
+[features]
+default = []
+# Swap the vector backend from the default `hnsw_rs` to the reused
+# `astraea-vector` crate (Decision 7632). Pulls in astraea-vector -> astraea-core
+# only — both runtime-free, no graph/storage engine.
+vector-astraea = ["dep:astraea-vector", "dep:astraea-core"]
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+hnsw_rs = "0.3"
+crc32fast = "1"
+astraea-vector = { workspace = true, optional = true }
+astraea-core = { workspace = true, optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+parking_lot = "0.12"
+criterion = "0.5"
+
+[[bench]]
+name = "latency"
+harness = false

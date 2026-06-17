@@ -1,0 +1,43 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/eunomia-core",
+    "crates/eunomia-astraea",
+    "crates/eunomia-server",
+]
+# The AstraeaDB bridge is excluded from default builds so `cargo build` /
+# `cargo test` compile zero AstraeaDB code. It is built only when targeted
+# explicitly (`-p eunomia-astraea`) or pulled in by `eunomia-server`'s
+# `astraea` feature. This is what makes Eunomia function independently.
+default-members = [
+    "crates/eunomia-core",
+    "crates/eunomia-server",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+# Internal crates.
+eunomia-core = { path = "crates/eunomia-core" }
+eunomia-astraea = { path = "crates/eunomia-astraea" }
+
+# Shared third-party deps.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "sync", "time"] }
+dashmap = "6"
+parking_lot = "0.12"
+clap = { version = "4", features = ["derive", "env"] }
+toml = "0.8"
+
+# AstraeaDB — path deps into the local checkout. Used ONLY by eunomia-astraea.
+# Update these paths if you move the AstraeaDB checkout.
+astraea-core = { path = "/Users/jimharris/Documents/astraeadb/crates/astraea-core" }
+astraea-graph = { path = "/Users/jimharris/Documents/astraeadb/crates/astraea-graph" }
+astraea-vector = { path = "/Users/jimharris/Documents/astraeadb/crates/astraea-vector" }
+astraea-storage = { path = "/Users/jimharris/Documents/astraeadb/crates/astraea-storage" }

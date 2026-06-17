@@ -1,0 +1,46 @@
+[package]
+name = "eunomia-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Eunomia API gateway (gRPC/REST/MCP) and binary. Wires the core engine and the optional AstraeaDB bridge."
+default-run = "eunomia"
+
+[[bin]]
+name = "eunomia"
+path = "src/main.rs"
+
+[features]
+default = []
+# Enable long-term tiering into AstraeaDB. Pulls in the eunomia-astraea bridge
+# (the only AstraeaDB-linked crate). Off by default => fully standalone build.
+astraea = ["dep:eunomia-astraea"]
+# Durable tiering: implies `astraea` and turns on the bridge's on-disk backend,
+# so a config with `tiering.backend = "durable"` can be honored.
+durable = ["astraea", "eunomia-astraea/durable"]
+
+[dependencies]
+eunomia-core = { workspace = true }
+eunomia-astraea = { workspace = true, optional = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+dashmap = { workspace = true }
+parking_lot = { workspace = true }
+clap = { workspace = true }
+toml = { workspace = true }
+axum = "0.8"
+rmcp = { version = "1", features = ["server", "macros", "transport-io", "schemars"] }
+schemars = "1"
+tonic = "0.14"
+tonic-prost = "0.14"
+prost = "0.14"
+
+[build-dependencies]
+tonic-prost-build = "0.14"
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"

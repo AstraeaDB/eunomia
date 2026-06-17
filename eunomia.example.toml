@@ -1,0 +1,38 @@
+# Eunomia server configuration (TOML).
+#
+# Load with:  cargo run -p eunomia-server -- --config eunomia.toml
+# or set EUNOMIA_CONFIG=/path/to/eunomia.toml. With no config file present,
+# the binary falls back to a built-in demo config (one `default` namespace,
+# dim 768, api key `dev-key`).
+#
+# Every top-level key is optional except `[[namespaces]]`; omitted keys take
+# the defaults shown below. CLI flags (--rest-addr, --grpc-addr,
+# --ttl-sweep-secs) override whatever is set here.
+
+# Bind addresses for the REST and gRPC gateways.
+rest_addr = "127.0.0.1:8080"
+grpc_addr = "127.0.0.1:50051"
+
+# Background TTL-eviction sweep interval, in seconds. 0 disables the sweeper.
+ttl_sweep_secs = 60
+
+# One block per namespace. `dim` pins the embedding dimension; `api_key` is the
+# single key authorized to use that namespace.
+[[namespaces]]
+name = "default"
+dim = 768
+api_key = "dev-key"
+
+# [[namespaces]]
+# name = "tools"
+# dim = 1536
+# api_key = "another-key"
+
+# Long-term tiering into AstraeaDB. Only honored when the server is built with
+# the `astraea` feature; otherwise this section is ignored.
+[tiering]
+# "in_memory" (default, non-durable) or "durable" (on-disk via astraea-storage;
+# requires building with `--features durable`).
+backend = "in_memory"
+# Required when backend = "durable": the data directory for the on-disk graph.
+# data_dir = "/var/lib/eunomia"

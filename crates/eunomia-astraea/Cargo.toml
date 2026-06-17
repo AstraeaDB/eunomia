@@ -1,0 +1,22 @@
+[package]
+name = "eunomia-astraea"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Optional bridge tiering Eunomia cache entries into an AstraeaDB graph. The ONLY Eunomia crate that depends on AstraeaDB."
+
+[features]
+# Durable tiering: back the bridge graph with astraea-storage's on-disk engine.
+# Off by default => in-memory only, no astraea-storage linked (Decision 7633).
+durable = ["dep:astraea-storage"]
+
+[dependencies]
+eunomia-core = { workspace = true }
+astraea-core = { workspace = true }
+astraea-graph = { workspace = true, features = ["test-utils"] }
+astraea-storage = { workspace = true, optional = true }
+anyhow = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"

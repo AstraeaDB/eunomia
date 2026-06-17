@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package eunomia.v1;
+
+// The Eunomia cache tool surface, mirroring the REST/MCP transports.
+service Cache {
+  rpc StoreWorkingMemory(StoreRequest) returns (StoreResponse);
+  rpc RecallNearestConcept(RecallRequest) returns (RecallResponse);
+  rpc Get(GetRequest) returns (GetResponse);
+  rpc Forget(ForgetRequest) returns (ForgetResponse);
+  rpc Promote(PromoteRequest) returns (PromoteResponse);
+}
+
+message StoreRequest {
+  string id = 1;
+  repeated float embedding = 2;   // empty => no embedding (pure K/V)
+  string value_json = 3;          // arbitrary JSON value, serialized
+  uint64 ttl_secs = 4;            // 0 => no TTL (never expires)
+  repeated string tags = 5;
+}
+message StoreResponse {}
+
+message RecallRequest {
+  repeated float embedding = 1;
+  uint32 k = 2;
+  repeated string tags = 3;       // non-empty => hybrid tag filter
+  bool exclude_expired = 4;
+}
+message ScoredEntry {
+  string entry_json = 1;          // the matched entry, serialized
+  float score = 2;                // cosine similarity
+}
+message RecallResponse {
+  repeated ScoredEntry hits = 1;
+}
+
+message GetRequest { string id = 1; }
+message GetResponse {
+  bool found = 1;
+  string entry_json = 2;
+}
+
+message ForgetRequest { string id = 1; }
+message ForgetResponse { bool removed = 1; }
+
+message PromoteRequest { string id = 1; }
+message PromoteResponse {}

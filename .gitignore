@@ -1,0 +1,6 @@
+/target
+.DS_Store
+*.rs.bk
+
+# Live server config may hold real API keys; commit eunomia.example.toml instead.
+/eunomia.toml
