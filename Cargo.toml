@@ -35,9 +35,9 @@ parking_lot = "0.12"
 clap = { version = "4", features = ["derive", "env"] }
 toml = "0.8"
 
-# AstraeaDB — path deps into the local checkout. Used ONLY by eunomia-astraea.
-# Update these paths if you move the AstraeaDB checkout.
-astraea-core = { path = "/Users/jimharris/Documents/astraeadb/crates/astraea-core" }
-astraea-graph = { path = "/Users/jimharris/Documents/astraeadb/crates/astraea-graph" }
-astraea-vector = { path = "/Users/jimharris/Documents/astraeadb/crates/astraea-vector" }
-astraea-storage = { path = "/Users/jimharris/Documents/astraeadb/crates/astraea-storage" }
+# AstraeaDB — git deps tracking the canonical repo's default branch. Used ONLY
+# by eunomia-astraea, so a default build never resolves or fetches them.
+astraea-core = { git = "https://github.com/AstraeaDB/AstraeaDB-Official.git" }
+astraea-graph = { git = "https://github.com/AstraeaDB/AstraeaDB-Official.git" }
+astraea-vector = { git = "https://github.com/AstraeaDB/AstraeaDB-Official.git" }
+astraea-storage = { git = "https://github.com/AstraeaDB/AstraeaDB-Official.git" }
