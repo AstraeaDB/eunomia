@@ -3,6 +3,7 @@ name = "eunomia-server"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 description = "Eunomia API gateway (gRPC/REST/MCP) and binary. Wires the core engine and the optional AstraeaDB bridge."
 default-run = "eunomia"
 

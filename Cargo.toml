@@ -18,11 +18,13 @@ default-members = [
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
+repository = "https://github.com/AstraeaDB/eunomia"
 
 [workspace.dependencies]
-# Internal crates.
-eunomia-core = { path = "crates/eunomia-core" }
-eunomia-astraea = { path = "crates/eunomia-astraea" }
+# Internal crates. `version` is required so these path deps carry a version when
+# published to crates.io.
+eunomia-core = { path = "crates/eunomia-core", version = "0.1.0" }
+eunomia-astraea = { path = "crates/eunomia-astraea", version = "0.1.0" }
 
 # Shared third-party deps.
 serde = { version = "1", features = ["derive"] }
@@ -35,9 +37,9 @@ parking_lot = "0.12"
 clap = { version = "4", features = ["derive", "env"] }
 toml = "0.8"
 
-# AstraeaDB — git deps tracking the canonical repo's default branch. Used ONLY
-# by eunomia-astraea, so a default build never resolves or fetches them.
-astraea-core = { git = "https://github.com/AstraeaDB/AstraeaDB-Official.git" }
-astraea-graph = { git = "https://github.com/AstraeaDB/AstraeaDB-Official.git" }
-astraea-vector = { git = "https://github.com/AstraeaDB/AstraeaDB-Official.git" }
-astraea-storage = { git = "https://github.com/AstraeaDB/AstraeaDB-Official.git" }
+# AstraeaDB — published on crates.io. Used ONLY by eunomia-astraea, so a default
+# build never resolves or fetches them.
+astraea-core = "0.3.1"
+astraea-graph = "0.3.1"
+astraea-vector = "0.3.1"
+astraea-storage = "0.3.1"

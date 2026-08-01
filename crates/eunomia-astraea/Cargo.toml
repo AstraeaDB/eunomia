@@ -3,6 +3,7 @@ name = "eunomia-astraea"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 description = "Optional bridge tiering Eunomia cache entries into an AstraeaDB graph. The ONLY Eunomia crate that depends on AstraeaDB."
 
 [features]
